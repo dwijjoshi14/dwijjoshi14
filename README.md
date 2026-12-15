@@ -9,7 +9,7 @@
 ```
          ╔═══════════════════════════════════════════════════════════════════╗
          ║  DWIJ JOSHI  //  MECHATRONICS ENGINEERING  //  TMU  //  2029      ║
-         ║  Scarborough, ON  ·  Embedded  ·  Firmware  ·  Control  ·  FPGA  ║
+         ║  Toronto, ON  ·  Embedded  ·  Firmware  ·  Control  ·  FPGA       ║
          ╚═══════════════════════════════════════════════════════════════════╝
 ```
 
