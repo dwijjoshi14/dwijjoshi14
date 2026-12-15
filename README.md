@@ -32,7 +32,7 @@
 name       : Dwij Joshi
 program    : BEng Mechatronics Engineering (Co-op), Toronto Metropolitan University
 dates      : Sep 2024 - Apr 2029
-location   : Scarborough, ON
+location   : Toronto, ON
 focus      : embedded firmware, motor control, FPGA, control systems
 looking_for: Summer 2027 internship, May to August 2027 only
 ```
