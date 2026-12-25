@@ -1,5 +1,9 @@
 <div align="center">
-  <img src="assets/banner.gif" alt="Animated banner: the name Dwij Joshi beside a white and red industrial robot arm, Mechatronics Engineering at Toronto Metropolitan University. I build embedded firmware and control systems." width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-light.gif" />
+    <img alt="Animated line drawing of a robot arm beside the name Dwij Joshi" src="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-light.gif" width="100%" />
+  </picture>
 </div>
 
 <div align="center">
