@@ -1,0 +1,69 @@
+name: Build profile assets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - make_reel.py
+      - render_frames.js
+      - .github/workflows/assets.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install renderer
+        run: npm install --no-save @resvg/resvg-js@2.6.2
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download fonts
+        run: |
+          mkdir -p /tmp/fonts
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL "$base/barlow/Barlow-Regular.ttf" -o /tmp/fonts/Barlow-Regular.ttf
+          curl -fsSL "$base/barlow/Barlow-SemiBold.ttf" -o /tmp/fonts/Barlow-SemiBold.ttf
+          curl -fsSL "$base/barlowcondensed/BarlowCondensed-Bold.ttf" -o /tmp/fonts/BarlowCondensed-Bold.ttf
+          curl -fsSL "$base/barlowcondensed/BarlowCondensed-SemiBold.ttf" -o /tmp/fonts/BarlowCondensed-SemiBold.ttf
+          curl -fsSL "$base/sharetechmono/ShareTechMono-Regular.ttf" -o /tmp/fonts/ShareTechMono-Regular.ttf
+
+      - name: Generate frames
+        run: |
+          python3 make_reel.py
+          for n in banner window pixel divider; do
+            node render_frames.js /tmp/reel/$n /tmp/reel/${n}_png
+          done
+
+      - name: Assemble GIFs
+        run: |
+          mkdir -p assets
+          ffmpeg -y -loglevel error -framerate 12 -i /tmp/reel/banner_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=192:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 assets/banner.gif
+          ffmpeg -y -loglevel error -framerate 10 -i /tmp/reel/window_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 assets/profile-window.gif
+          ffmpeg -y -loglevel error -framerate 10 -i /tmp/reel/pixel_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 assets/arm-sprite.gif
+          ffmpeg -y -loglevel error -framerate 15 -i /tmp/reel/divider_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" -loop 0 assets/divider.gif
+
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Assets unchanged"
+          else
+            git commit -m "Update generated profile assets"
+            git push
+          fi
