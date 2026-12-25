@@ -33,6 +33,8 @@
 
 I write embedded firmware, model the plant it drives, and test both before hardware arrives. Every project here states its numbers and its limits, including the ones that did not work.
 
+Off the clock I do drama and dance. The work I care most about is assistive tech for people who cannot pay for it, and teaching keeps that close.
+
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
 
 ## Featured: TANDEM-SIM
