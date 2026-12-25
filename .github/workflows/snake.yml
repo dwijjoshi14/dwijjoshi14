@@ -19,8 +19,8 @@ jobs:
         with:
           github_user_name: dwijjoshi14
           outputs: |
-            dist/snake.svg
-            dist/snake-dark.svg?palette=github-dark
+            dist/snake.svg?color_snake=#1F6FEB&color_dots=#ebedf0,#ffd9d9,#ffa8a8,#f06565,#D81B1B
+            dist/snake-dark.svg?palette=github-dark&color_snake=#58A6FF&color_dots=#161b22,#4a1c1f,#7D0C0C,#D81B1B,#FF5C5C
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
