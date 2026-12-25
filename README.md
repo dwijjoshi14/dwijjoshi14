@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-dark.gif" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-light.gif" />
-    <img alt="Animated line drawing of a robot arm beside the name Dwij Joshi" src="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-light.gif" width="100%" />
+    <img alt="Animated red and steel robot arm beside the name Dwij Joshi" src="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/banner-light.gif" width="100%" />
   </picture>
 </div>
 
@@ -28,79 +28,64 @@
 ## About
 
 <div align="center">
-  <img src="assets/profile-window.gif" alt="Profile window: BEng Mechatronics Engineering (Co-op), Toronto Metropolitan University, Sep 2024 to Apr 2029, Toronto, ON. Focus: embedded firmware, motor control, FPGA and control systems. Looking for a Summer 2027 internship, May to August 2027 only." width="100%" />
+  <img src="assets/profile-window.gif" alt="Profile window: Mechatronics Engineering at Toronto Metropolitan University, Sep 2024 to Apr 2029, Toronto, ON. Focus: embedded firmware, motor control, FPGA and control systems. Looking for a Summer 2027 internship, May to August 2027 only." width="100%" />
 </div>
 
-I write embedded firmware, model the plant it drives, and test both before hardware arrives. I came into Mechatronics through Computer Engineering because the interesting part was always where software meets a motor, a sensor or a bus. Every project here states its numbers and its limits, including the ones that did not work.
+I write embedded firmware, model the plant it drives, and test both before hardware arrives. Every project here states its numbers and its limits, including the ones that did not work.
 
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
 
-## Now
+## Featured: TANDEM-SIM
 
 <div align="center">
-  <img src="assets/arm-sprite.gif" alt="Animated pixel art of a robot arm and an oscilloscope on a workbench" width="230" />
+  <img src="https://raw.githubusercontent.com/dwijjoshi14/Tandem-Sim/main/docs/figures/day6_pair.png" alt="Two simulated joint angles over one UDP socket, with and without a passivity controller at each end" width="70%" />
 </div>
 
-What is on the bench right now:
+A switching level digital twin of a haptic robot joint. Its field oriented control firmware, written in C11, runs inside it unmodified. The same sources compile for a Cortex-M4 in 8,271 of 16,384 bytes, with no libm, no RTOS, and a build that fails outside `hal.h`.
 
-- **imu-robotic-arm** — tilt an MPU-6050 and a 3-DOF servo arm follows. An I2C sensor task runs at 200 Hz, a complementary filter fuses the angles, and a 50 Hz PWM task drives three SG90 servos on an STM32F103 under FreeRTOS. Hardware bring-up is in progress; servo calibration and end stops are next. → [repo](https://github.com/dwijjoshi14/imu-robotic-arm)
-- **bldc-drive** — 20 kHz field oriented control for a 24 V BLDC motor in C11, one HAL header, and a software-in-the-loop bench. Release `v1.0.0-software`, 44 test entries, no hardware yet. → [repo](https://github.com/dwijjoshi14/bldc-drive) · [bring-up](https://github.com/dwijjoshi14/bldc-drive/blob/main/docs/bringup.md)
-- **fpga-uart-spi** — a Verilog-2001 UART and SPI bridge that share one four-register bank. 438 self-checking simulation checks, synthesised for iCE40 UP5K, not on hardware yet. → [repo](https://github.com/dwijjoshi14/fpga-uart-spi) · [timing](https://github.com/dwijjoshi14/fpga-uart-spi/blob/main/docs/timing.rpt)
-- **Webmaster work** — sole developer of [tmutron.ca](https://tmutron.ca/) for the Mechatronics Course Union at TMU. I also run the technology desk and build the site at [Parallax Research Group](https://www.parallaxresearchgroup.ca/).
+Two joints share one UDP socket as separate processes. A 2 mrad release at 8 ms grows to a 0.696 rad gap. Passivity control at each end holds it to 0.111 rad. The two port observer stayed within a few percent of the one port controller, up to 17 percent worse at the longest delay. That negative result sits beside the numbers that worked.
 
-<div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
+46 test cases, 7 CTest entries, CMake presets, sanitizers and CI. Every figure is simulated, stamped with its commit, and none is called measured.
 
-## Featured build · TANDEM-SIM
-
-![Two simulated joint angles over one UDP socket, with and without a two-port passivity controller](https://raw.githubusercontent.com/dwijjoshi14/Tandem-Sim/main/docs/figures/day6_pair.png)
-
-**TANDEM-SIM** is the project to start with. It is a switching-level digital twin of a haptic robot joint, and the field oriented control firmware written in C11 runs inside it unmodified. The same sources compile for a Cortex-M4 in 8,271 bytes of a 16,384-byte budget, with no libm and no RTOS, and the build fails if the firmware includes anything outside `hal.h`.
-
-Two of those joints run as separate processes over one UDP socket. A 2 mrad release at 8 ms of delay grows to a 0.696 rad gap. A passivity controller at each end holds it to 0.111 rad. The two-port observer was within a few percent of the one-port controller everywhere and up to 17 percent worse at the longest delay, and that negative result is published beside the numbers that worked.
-
-| read this | why |
-|---|---|
-| [the numbers](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/results.md) | every figure in the project, with its method and the commit that produced it |
-| [what it cannot tell you](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/model-limits.md) | the limits of the model, written down on purpose |
-| [the firmware](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/firmware/src/firmware.c) | the same file the microcontroller build compiles |
-
-46 test cases across 7 CTest entries, CMake presets, sanitizers, and CI on every push. Every figure is labelled simulated and stamped with its commit. Nothing in the repository is called measured, because nothing in it was measured.
+[Repo](https://github.com/dwijjoshi14/Tandem-Sim) · [The numbers](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/results.md) · [Model limits](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/model-limits.md) · [The firmware](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/firmware/src/firmware.c)
 
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
 
-## Pinned projects
+## Projects
 
-My six pinned repos, in order. Each one says what it is, what it measured, and what it has not done yet.
+<div align="center">
+  <img src="assets/arm-sprite.gif" alt="Animated pixel art of a robot arm and an oscilloscope on a workbench" width="200" />
+</div>
 
-| # | Repo | What it is | Links |
-|---|---|---|---|
-| `01` | [**TANDEM-SIM**](https://github.com/dwijjoshi14/Tandem-Sim) | Switching-level digital twin of a haptic robot joint with unmodified FOC firmware inside it. 46 test cases; the same C11 sources compile for a Cortex-M4 in 8,271 of 16,384 bytes. | [repo](https://github.com/dwijjoshi14/Tandem-Sim) · [numbers](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/results.md) · [model limits](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/model-limits.md) |
-| `02` | [**bldc-drive**](https://github.com/dwijjoshi14/bldc-drive) | 20 kHz field oriented control for a 24 V BLDC motor in C11, one HAL header, and a software-in-the-loop bench. 44 test entries; 6,732 of 32,768 bytes; `v1.0.0-software`; no hardware yet. | [repo](https://github.com/dwijjoshi14/bldc-drive) · [bring-up](https://github.com/dwijjoshi14/bldc-drive/blob/main/docs/bringup.md) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:share:7538625054230708224/) |
-| `03` | [**plc-can-motor-rig**](https://github.com/dwijjoshi14/plc-can-motor-rig) | CAN motor bench rig: DBC message contract, simulated drive and IO nodes with watchdogs, IEC 61131-3 structured text PLC, and an acceptance checker. 76 tests; 26 acceptance checks with the PLC on the bus; 14 replay scenarios over 1,693 scans; 7 CAN messages. | [repo](https://github.com/dwijjoshi14/plc-can-motor-rig) · [live replay](https://dwijjoshi14.github.io/plc-can-motor-rig/) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:share:7536141348307902465/) |
-| `04` | [**fpga-uart-spi**](https://github.com/dwijjoshi14/fpga-uart-spi) | Verilog-2001 UART and SPI bridge that share one four-register bank. 438 self-checking checks; 300 of 5,280 LUT4 on iCE40 UP5K; 59.82 MHz reported max against a 12 MHz constraint; 104,090-byte bitstream; not yet on hardware. | [repo](https://github.com/dwijjoshi14/fpga-uart-spi) · [timing](https://github.com/dwijjoshi14/fpga-uart-spi/blob/main/docs/timing.rpt) |
-| `05` | [**rtos-task-scheduler**](https://github.com/dwijjoshi14/rtos-task-scheduler) | FreeRTOS three-task closed-loop temperature control with a queue, binary semaphore, mutex, watchdog and a POSIX simulation layer. 494 checks. | [repo](https://github.com/dwijjoshi14/rtos-task-scheduler) |
-| `06` | [**joint-cad-fea**](https://github.com/dwijjoshi14/joint-cad-fea) | Five machined parts for the haptic joint, built headless in FreeCAD, assembled, checked and analysed. 0.521 kg total; 0.194 kg moving parts; first mode 73.37 Hz; 6 A3 drawing sheets. | [repo](https://github.com/dwijjoshi14/joint-cad-fea) · [drawing set](https://github.com/dwijjoshi14/joint-cad-fea/blob/main/docs/joint-drawing-set.pdf) · [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:share:7538325989269987328/) |
+**Pinned**
 
-## More projects
+| Project | What it is | Links |
+|---|---|---|
+| [**TANDEM-SIM**](https://github.com/dwijjoshi14/Tandem-Sim) | Haptic joint digital twin with unmodified FOC firmware. 46 tests; 8,271 of 16,384 bytes on a Cortex-M4. | [repo](https://github.com/dwijjoshi14/Tandem-Sim) · [numbers](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/results.md) · [limits](https://github.com/dwijjoshi14/Tandem-Sim/blob/main/docs/model-limits.md) |
+| [**bldc-drive**](https://github.com/dwijjoshi14/bldc-drive) | 20 kHz FOC for a 24 V BLDC motor in C11, software in the loop bench. 44 tests; 6,732 of 32,768 bytes; `v1.0.0-software`; no hardware yet. | [repo](https://github.com/dwijjoshi14/bldc-drive) · [bring up](https://github.com/dwijjoshi14/bldc-drive/blob/main/docs/bringup.md) · [post](https://www.linkedin.com/feed/update/urn:li:share:7538625054230708224/) |
+| [**plc-can-motor-rig**](https://github.com/dwijjoshi14/plc-can-motor-rig) | CAN motor rig: DBC contract, simulated drive and IO nodes with watchdogs, IEC 61131 structured text PLC, acceptance checker. 76 tests; 26 acceptance checks on the bus; 14 replays over 1,693 scans; 7 CAN messages. | [repo](https://github.com/dwijjoshi14/plc-can-motor-rig) · [live replay](https://dwijjoshi14.github.io/plc-can-motor-rig/) · [post](https://www.linkedin.com/feed/update/urn:li:share:7536141348307902465/) |
+| [**fpga-uart-spi**](https://github.com/dwijjoshi14/fpga-uart-spi) | Verilog 2001 UART and SPI bridge on one four register bank. 438 checks; 300 of 5,280 LUT4 on iCE40 UP5K; 59.82 MHz max against a 12 MHz constraint; 104,090 byte bitstream; not on hardware yet. | [repo](https://github.com/dwijjoshi14/fpga-uart-spi) · [timing](https://github.com/dwijjoshi14/fpga-uart-spi/blob/main/docs/timing.rpt) |
+| [**rtos-task-scheduler**](https://github.com/dwijjoshi14/rtos-task-scheduler) | FreeRTOS closed loop temperature control with queue, semaphore, mutex, watchdog and POSIX simulation layer. 494 checks. | [repo](https://github.com/dwijjoshi14/rtos-task-scheduler) |
+| [**joint-cad-fea**](https://github.com/dwijjoshi14/joint-cad-fea) | Five machined haptic joint parts, built headless in FreeCAD, checked in CalculiX. 0.521 kg total; 0.194 kg moving; first mode 73.37 Hz; 6 A3 sheets. | [repo](https://github.com/dwijjoshi14/joint-cad-fea) · [drawings](https://github.com/dwijjoshi14/joint-cad-fea/blob/main/docs/joint-drawing-set.pdf) · [post](https://www.linkedin.com/feed/update/urn:li:share:7538325989269987328/) |
 
-The other ten builds. Same rule: real numbers, real limits.
+**More projects**
 
 | Project | What it is | Stack | Links |
 |---|---|---|---|
-| [**tandem-control-model**](https://github.com/dwijjoshi14/tandem-control-model) | Xcos and Python control model of the TANDEM-SIM joint, with no MATLAB licence. 68 tests. | Python, Xcos | [repo](https://github.com/dwijjoshi14/tandem-control-model) |
-| [**predictive-maintenance-ml**](https://github.com/dwijjoshi14/predictive-maintenance-ml) | Machine failure prediction from process telemetry: physics features, a time-ordered split, and an alarm threshold chosen from a maintenance cost model. 46 tests; test average precision 0.773; ROC AUC 0.952; synthetic dataset. | Python, scikit-learn, FastAPI, Vercel | [repo](https://github.com/dwijjoshi14/predictive-maintenance-ml) · [live demo](https://predictive-maintenance-ml-black.vercel.app) |
-| [**imu-robotic-arm**](https://github.com/dwijjoshi14/imu-robotic-arm) | STM32 and FreeRTOS gesture-driven 3-DOF servo arm with an MPU-6050 and a complementary filter. Hardware bring-up in progress. | C++, STM32, FreeRTOS, I2C | [repo](https://github.com/dwijjoshi14/imu-robotic-arm) |
-| [**heat-management-system**](https://github.com/dwijjoshi14/heat-management-system) | Arduino closed-loop thermal controller: TMP36 sensor, PWM fan through a PMOS high-side driver, NeoPixel status, LCD. | C++, Arduino, PWM | [repo](https://github.com/dwijjoshi14/heat-management-system) |
-| [**dc-circuit-analyzer**](https://github.com/dwijjoshi14/dc-circuit-analyzer) | C++ CLI solver for DC networks by modified nodal analysis. Checks its own KCL residual and power balance. 153 checks. | C++17, Make | [repo](https://github.com/dwijjoshi14/dc-circuit-analyzer) |
+| [**tandem-control-model**](https://github.com/dwijjoshi14/tandem-control-model) | Xcos and Python control model of the TANDEM-SIM joint, no MATLAB licence. 68 tests. | Python, Xcos | [repo](https://github.com/dwijjoshi14/tandem-control-model) |
+| [**predictive-maintenance-ml**](https://github.com/dwijjoshi14/predictive-maintenance-ml) | Machine failure prediction from process telemetry: physics features, time ordered split, cost based alarm threshold. 46 tests; test average precision 0.773; ROC AUC 0.952; synthetic data. | Python, scikit-learn, FastAPI, Vercel | [repo](https://github.com/dwijjoshi14/predictive-maintenance-ml) · [live demo](https://predictive-maintenance-ml-black.vercel.app) |
+| [**imu-robotic-arm**](https://github.com/dwijjoshi14/imu-robotic-arm) | Gesture driven 3 DOF servo arm: MPU-6050 tilt, 200 Hz I2C task, complementary filter, 50 Hz PWM on SG90 servos, STM32F103 and FreeRTOS. Bring up in progress; servo calibration and end stops next. | C++, STM32, FreeRTOS, I2C | [repo](https://github.com/dwijjoshi14/imu-robotic-arm) |
+| [**heat-management-system**](https://github.com/dwijjoshi14/heat-management-system) | Arduino closed loop thermal controller: TMP36 sensor, PWM fan through a PMOS high side driver, NeoPixel status, LCD. | C++, Arduino, PWM | [repo](https://github.com/dwijjoshi14/heat-management-system) |
+| [**dc-circuit-analyzer**](https://github.com/dwijjoshi14/dc-circuit-analyzer) | C++ CLI DC network solver by modified nodal analysis, with KCL residual and power balance checks. 153 checks. | C++17, Make | [repo](https://github.com/dwijjoshi14/dc-circuit-analyzer) |
 | [**ClearShift**](https://github.com/dwijjoshi14/ClearShift) | Structured shift handoffs for clinic teams with urgency flags and an AI brief. Built at the Mind the Product World Product Day hackathon. | Next.js, Supabase, TypeScript, Vercel | [repo](https://github.com/dwijjoshi14/ClearShift) · [live](https://project-ak4dq.vercel.app) |
-| [**sentinel-orbit-agent**](https://github.com/dwijjoshi14/sentinel-orbit-agent) | GitLab Duo Agent Platform agent that uses GitLab Orbit to post a blast-radius brief on merge requests. Five node types. | GitLab Orbit, Duo Agent Platform, YAML, Python | [repo](https://github.com/dwijjoshi14/sentinel-orbit-agent) · [GitLab](https://gitlab.com/dwijjoshi14/sentinel-orbit-agent) |
-| [**clause-check**](https://github.com/dwijjoshi14/clause-check) | Browser-only contract clause reader for freelancers. Nothing is uploaded, stored or tracked. | HTML, CSS, JavaScript | [repo](https://github.com/dwijjoshi14/clause-check) · [live](https://dwijjoshi14.github.io/clause-check/) |
+| [**sentinel-orbit-agent**](https://github.com/dwijjoshi14/sentinel-orbit-agent) | GitLab Duo Agent Platform agent that posts a blast radius brief on merge requests through GitLab Orbit. Five node types. | GitLab Orbit, Duo Agent Platform, YAML, Python | [repo](https://github.com/dwijjoshi14/sentinel-orbit-agent) · [GitLab](https://gitlab.com/dwijjoshi14/sentinel-orbit-agent) |
+| [**clause-check**](https://github.com/dwijjoshi14/clause-check) | Browser only contract clause reader for freelancers; nothing uploaded, stored or tracked. | HTML, CSS, JavaScript | [repo](https://github.com/dwijjoshi14/clause-check) · [live](https://dwijjoshi14.github.io/clause-check/) |
 | [**parallax-research**](https://github.com/dwijjoshi14/parallax-research) | Parallax Research Group site: independent research on markets, economics and technology. | Next.js, TypeScript, Tailwind, MDX, Vercel | [repo](https://github.com/dwijjoshi14/parallax-research) · [live](https://www.parallaxresearchgroup.ca/) |
-| [**dwijjoshi14.github.io**](https://github.com/dwijjoshi14/dwijjoshi14.github.io) | Personal portfolio, hand-written HTML, CSS and JavaScript with no frameworks. | HTML, CSS, JavaScript | [repo](https://github.com/dwijjoshi14/dwijjoshi14.github.io) · [live](https://dwijjoshi14.github.io) |
+| [**dwijjoshi14.github.io**](https://github.com/dwijjoshi14/dwijjoshi14.github.io) | Personal portfolio in handwritten HTML, CSS and JavaScript, no frameworks. | HTML, CSS, JavaScript | [repo](https://github.com/dwijjoshi14/dwijjoshi14.github.io) · [live](https://dwijjoshi14.github.io) |
 
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
 
-## Skills
+## Stack
 
 <div align="center">
 
@@ -116,15 +101,13 @@ The other ten builds. Same rule: real numbers, real limits.
 
 | Area | What I use |
 |---|---|
-| **Embedded C and C++** | C11, C++17 and C++20, one HAL header, register-level drivers, CMake, Make, PlatformIO, GDB, ASan/TSan/UBSan, clang-tidy, cppcheck |
-| **Python** | Python, scikit-learn, FastAPI |
-| **Verilog** | Verilog-2001, Icarus Verilog, Yosys, nextpnr, iCE40 UP5K |
-| **FreeRTOS and STM32** | FreeRTOS tasks, queues, binary semaphores, mutexes, watchdogs, POSIX simulation layer, STM32F103, Arduino Uno, I2C, SPI, UART, PWM, ADC, GPIO, PMOS high-side drivers |
-| **PLC and CAN** | CAN 2.0A, DBC message contracts, IEC 61131-3 structured text, command and heartbeat watchdogs |
-| **FreeCAD and CalculiX** | FreeCAD, headless FreeCAD, CalculiX FEA, GD&T, tolerance stack-up, STEP export |
-| **MATLAB and Xcos** | MATLAB, Xcos, fixed-step plant models, switching inverter models, two-node thermal model |
-| **Web** | Next.js, TypeScript, JavaScript, HTML/CSS, Tailwind, MDX, Supabase, Node.js, SQL, Vercel |
-| **Tools and CI** | Git, GitHub Actions, GitLab CI/CD, Ninja, Linux, KiCad |
+| **Embedded C and C++** | C11, C++17, C++20, one HAL header, register level drivers, CMake, Make, PlatformIO, GDB, ASan, TSan, UBSan, clang-tidy, cppcheck |
+| **RTOS, chips and buses** | FreeRTOS tasks, queues, binary semaphores, mutexes, watchdogs, POSIX simulation layer, STM32F103, Arduino Uno, I2C, SPI, UART, PWM, ADC, GPIO, PMOS high side drivers |
+| **Verilog and boards** | Verilog 2001, Icarus Verilog, Yosys, nextpnr, iCE40 UP5K, KiCad |
+| **PLC and CAN** | CAN 2.0A, DBC message contracts, IEC 61131 structured text, command and heartbeat watchdogs |
+| **CAD and models** | FreeCAD, headless FreeCAD, CalculiX FEA, GD&T, tolerance stack up, STEP export, MATLAB, Xcos, fixed step plant models, switching inverter models, two node thermal model |
+| **Python and web** | Python, scikit-learn, FastAPI, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind, MDX, Supabase, Node.js, SQL, Vercel |
+| **Tools and CI** | Git, GitHub Actions, GitLab CI/CD, Ninja, Linux |
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dwijjoshi14&amp;layout=compact&amp;langs_count=6&amp;theme=dark&amp;bg_color=0C0A12&amp;title_color=FF2E2E&amp;text_color=F4F0EC&amp;border_color=2E4260&amp;border_radius=12" alt="Most used languages on GitHub" width="420" />
@@ -150,23 +133,19 @@ The other ten builds. Same rule: real numbers, real limits.
 
 | Role | Organization | When | What I did |
 |---|---|---|---|
-| **Co-Founder, Technology** | [Parallax Research Group](https://www.parallaxresearchgroup.ca/) | 2026 to present | Co-founded an independent research group. Run the technology desk and ship the daily morning brief. Built the site in Next.js, TypeScript, Supabase and Vercel with double opt-in and DNS authentication. |
-| **Webmaster & Full-Stack Developer** | Mechatronics Course Union (MCU), TMU | Apr 2025 to present | Sole developer of [tmutron.ca](https://tmutron.ca/): six hand-coded HTML, CSS and JavaScript pages. Cut hosting from a $240/yr agency quote to $20/yr. |
-| **Web Designer** | Can Crops Inc. | May to Jul 2026 | Built and launched a responsive six-page site and a reusable component library for an agri-tech startup. |
-| **Intake Worker** | SAFSS | May to Jul 2026 | Managed intake and data entry for 30+ weekly cases and confidential records for 150+ active clients. |
-| **Administrative Assistant** | Rosalie Hall | Jul 2024 to Aug 2025 | Rebuilt the Excel client tracking system for 50+ users and cut report generation from about 3 hours to under 45 minutes. |
+| **Cofounder, Technology** | [Parallax Research Group](https://www.parallaxresearchgroup.ca/) | 2026 to present | Cofounded an independent research group. Run the technology desk and daily morning brief. Built the site in Next.js, TypeScript, Supabase and Vercel with double opt in and DNS authentication. |
+| **Webmaster and Full Stack Developer** | Mechatronics Course Union (MCU), TMU | Apr 2025 to present | Sole developer of [tmutron.ca](https://tmutron.ca/): six handwritten HTML, CSS and JavaScript pages. Cut hosting from a $240/yr agency quote to $20/yr. |
+| **Web Designer** | Can Crops Inc. | May to Jul 2026 | Built a responsive six page site and component library for an agriculture startup. |
+| **Intake Worker** | SAFSS | May to Jul 2026 | Intake and data entry for 30+ weekly cases, and confidential records for 150+ active clients. |
+| **Administrative Assistant** | Rosalie Hall | Jul 2024 to Aug 2025 | Rebuilt the Excel client tracking system for 50+ users. Cut reports from about 3 hours to under 45 minutes. |
 | **Program Leader, Take the LEAD** | LiftED | Nov 2026 to present | Lead a literacy and leadership program. Students build a Community Action Plan and present it at City Hall. |
-| **Senior Program Assistant** | Leacock Foundation | Feb 2023 to Oct 2025 | Tracked outcomes for 100+ students across four streams. Flagged a 15% attendance drop and recovered participation in six weeks. |
+| **Senior Program Assistant** | Leacock Foundation | Feb 2023 to Oct 2025 | Tracked outcomes for 100+ students in four streams. Flagged a 15% attendance drop and recovered participation in six weeks. |
 
-<div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
+## Awards and certifications
 
-## Awards & certifications
-
-| Award or certificate | Details |
-|---|---|
-| **Ontario Scholar** | Ontario Scholar Certificate of Recognition, listed on portfolio and resume |
-| **House of Commons Certificate of Recognition** | Jan 2026, listed on resume |
-| **LiftED Promising Leader Award** | Oct 2026, listed on resume |
+- **Ontario Scholar**, Ontario Scholar Certificate of Recognition, listed on portfolio and resume
+- **House of Commons Certificate of Recognition**, Jan 2026, listed on resume
+- **LiftED Promising Leader Award**, Oct 2026, listed on resume
 
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
 
