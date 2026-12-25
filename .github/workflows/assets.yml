@@ -49,14 +49,15 @@ jobs:
         run: |
           python3 make_reel.py
           python3 make_contrib.py
-          for n in banner window pixel divider contrib_light contrib_dark; do
+          for n in banner_light banner_dark window pixel divider contrib_light contrib_dark; do
             node render_frames.js /tmp/reel/$n /tmp/reel/${n}_png
           done
 
       - name: Assemble GIFs
         run: |
           mkdir -p assets
-          ffmpeg -y -loglevel error -framerate 12 -i /tmp/reel/banner_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=192:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 assets/banner.gif
+          ffmpeg -y -loglevel error -framerate 12 -i /tmp/reel/banner_light_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=32:stats_mode=full:reserve_transparent=1[p];[s1][p]paletteuse=dither=none:alpha_threshold=128" -loop 0 assets/banner-light.gif
+          ffmpeg -y -loglevel error -framerate 12 -i /tmp/reel/banner_dark_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=32:stats_mode=full:reserve_transparent=1[p];[s1][p]paletteuse=dither=none:alpha_threshold=128" -loop 0 assets/banner-dark.gif
           ffmpeg -y -loglevel error -framerate 10 -i /tmp/reel/window_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 assets/profile-window.gif
           ffmpeg -y -loglevel error -framerate 10 -i /tmp/reel/pixel_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 assets/arm-sprite.gif
           ffmpeg -y -loglevel error -framerate 15 -i /tmp/reel/divider_png/%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" -loop 0 assets/divider.gif
