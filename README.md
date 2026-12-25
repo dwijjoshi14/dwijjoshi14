@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.gif" alt="Animated banner: Dwij Joshi, Mechatronics Engineering at Toronto Metropolitan University. I build embedded firmware and control systems." width="100%" />
+  <img src="assets/banner.gif" alt="Animated banner: the name Dwij Joshi beside a white and red industrial robot arm, Mechatronics Engineering at Toronto Metropolitan University. I build embedded firmware and control systems." width="100%" />
 </div>
 
 <div align="center">
@@ -127,13 +127,6 @@ The other ten builds. Same rule: real numbers, real limits.
 </div>
 
 <div align="center"><img src="assets/divider.gif" alt="" width="100%" /></div>
-
-## GitHub activity
-
-<div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=dwijjoshi14&amp;show_icons=true&amp;hide=contribs&amp;include_all_commits=true&amp;theme=dark&amp;bg_color=0C0A12&amp;title_color=FF2E2E&amp;text_color=F4F0EC&amp;icon_color=58A6FF&amp;border_color=2E4260&amp;border_radius=12" alt="Dwij's GitHub stats card" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=dwijjoshi14&amp;theme=dark&amp;background=0C0A12&amp;border=2E4260&amp;stroke=2E4260&amp;ring=FF2E2E&amp;fire=58A6FF&amp;currStreakLabel=58A6FF&amp;currStreakNum=F4F0EC&amp;sideLabels=A49A9B&amp;sideNums=F4F0EC&amp;dates=A49A9B&amp;border_radius=12" alt="GitHub contribution streak card" />
-</div>
 
 <div align="center">
   <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=dwijjoshi14&amp;theme=github_dark" alt="GitHub profile summary: contributions over the last year, public repos and languages" />
