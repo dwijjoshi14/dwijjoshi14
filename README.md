@@ -141,9 +141,9 @@ The other ten builds. Same rule: real numbers, real limits.
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/output/snake.svg" />
-    <img alt="Animated snake moving through the GitHub contribution grid" src="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/output/snake.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/contrib-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/contrib-light.gif" />
+    <img alt="Animated 2026 contribution grid: a blue scan sweeps across the 102 active days from May 10 to December 25, 2026" src="https://raw.githubusercontent.com/dwijjoshi14/dwijjoshi14/main/assets/contrib-light.gif" width="100%" />
   </picture>
 </div>
 
