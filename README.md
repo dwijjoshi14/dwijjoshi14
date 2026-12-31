@@ -31,7 +31,7 @@
   <img src="assets/profile-window.gif" alt="Profile window: Mechatronics Engineering at Toronto Metropolitan University, Sep 2024 to Apr 2029, Toronto, ON. Focus: embedded firmware, motor control, FPGA and control systems. Looking for a Summer 2027 internship, May to August 2027 only." width="100%" />
 </div>
 
-I write embedded firmware, model the plant it drives, and test both in simulation. Every project here states its numbers and how they were measured.
+I write embedded firmware, model the plant it drives, and test both in simulation. Every project here states its numbers and how they were measured. All 18 portfolio builds carry a parametric CadQuery CAD model with named parts and a STEP download, 868 named parts and 713,811 triangles across the set, each validated against its intended extents.
 
 Off the clock I do drama and dance. The work I care most about is assistive tech for people who cannot pay for it, and teaching keeps that close.
 
@@ -74,8 +74,8 @@ Two joints share one UDP socket as separate processes. A 2 mrad release at 8 ms 
 
 | Project | What it is | Stack |
 |---|---|---|
-| [**tandem-control-model**](https://github.com/dwijjoshi14/tandem-control-model) | Xcos and Python control model of the TANDEM-SIM joint, no MATLAB licence. 68 tests. | Python, Xcos |
-| [**predictive-maintenance-ml**](https://github.com/dwijjoshi14/predictive-maintenance-ml)<br>[live demo](https://predictive-maintenance-ml-black.vercel.app) | Machine failure prediction from process telemetry: physics features, time ordered split, cost based alarm threshold. 46 tests; test average precision 0.773; ROC AUC 0.952; synthetic data. | Python, scikit-learn, FastAPI, Vercel |
+| [**tandem-control-model**](https://github.com/dwijjoshi14/tandem-control-model) | Xcos and Python control model of the TANDEM-SIM joint, no MATLAB licence. 69 tests. | Python, Xcos |
+| [**predictive-maintenance-ml**](https://github.com/dwijjoshi14/predictive-maintenance-ml)<br>[live demo](https://predictive-maintenance-ml-black.vercel.app) | Machine failure prediction from process telemetry: physics features, time ordered split, cost based alarm threshold. 46 tests; test average precision 0.773; ROC AUC 0.952; simulated capture data. | Python, scikit-learn, FastAPI, Vercel |
 | [**imu-robotic-arm**](https://github.com/dwijjoshi14/imu-robotic-arm) | Gesture driven 3 DOF servo arm: MPU-6050 tilt, 200 Hz I2C task, complementary filter, 50 Hz PWM on SG90 servos, STM32F103 and FreeRTOS. Designed, modelled in CAD and simulation tested (0.147 degree roll RMSE); bring-up and calibration procedure ready. | C++, STM32, FreeRTOS, I2C |
 | [**heat-management-system**](https://github.com/dwijjoshi14/heat-management-system) | Arduino closed loop thermal controller: TMP36 sensor, PWM fan through a PMOS high side driver, NeoPixel status, LCD. | C++, Arduino, PWM |
 | [**dc-circuit-analyzer**](https://github.com/dwijjoshi14/dc-circuit-analyzer)<br>[live demo](https://dwijjoshi14.github.io/demos/dc-circuit-analyzer/) | C++ CLI DC network solver by modified nodal analysis, with KCL residual and power balance checks. 153 checks. | C++17, Make |
@@ -85,7 +85,7 @@ Two joints share one UDP socket as separate processes. A 2 mrad release at 8 ms 
 | [**parallax-research**](https://github.com/dwijjoshi14/parallax-research)<br>[live](https://www.parallaxresearchgroup.ca/) | Parallax Research Group site: independent research on markets, economics and technology. | Next.js, TypeScript, Tailwind, MDX, Vercel |
 | [**bldc-driver-board**](https://github.com/dwijjoshi14/bldc-driver-board)<br>[demo](https://dwijjoshi14.github.io/demos/bldc-driver-board/) | KiCad design for a 24 V three phase BLDC driver board: schematic, six layer PCB, gerbers, BOM and a power and thermal calculation. Fabrication ready design. | KiCad, PCB design, Python |
 | [**motor-test-rig**](https://github.com/dwijjoshi14/motor-test-rig) | Bench fixture CAD and a Python step test for a small BLDC motor. Designed and simulation tested, with the step test validated against the motor model. | Python, OpenSCAD, CAD |
-| [**smart-parking-assistant**](https://github.com/dwijjoshi14/smart-parking-assistant) | Two bay Arduino Uno parking assistant: HC-SR04 median ranging, gate servo, LCD. Simulation tested at 99.8 percent bay detection accuracy from 5 to 100 cm. | C++, Arduino |
+| [**smart-parking-assistant**](https://github.com/dwijjoshi14/smart-parking-assistant) | Two bay Arduino Uno parking assistant: HC-SR04 median ranging, gate servo, LCD. Simulation tested at 99.75 percent bay detection accuracy from 5 to 100 cm. | C++, Arduino |
 | [**roblox-game**](https://github.com/dwijjoshi14/roblox-game) | MERIDIAN, a story driven Roblox game: station menu, opening cutscene, trial gameplay and audio systems in Rojo and Luau, with design docs and pure Luau tests. Studio playtest build. | Luau, Rojo, Blender |
 | [**tmutron-website**](https://github.com/tmutron-eng/tmutron-website)<br>[live](https://tmutron.ca/) | Mechatronics Course Union site at TMU, six handwritten pages. I am the sole webmaster and developer. | HTML, CSS, JavaScript |
 | [**dwijjoshi14.github.io**](https://github.com/dwijjoshi14/dwijjoshi14.github.io)<br>[live](https://dwijjoshi14.github.io) | Personal portfolio in handwritten HTML, CSS and JavaScript, no frameworks. | HTML, CSS, JavaScript |
@@ -112,7 +112,7 @@ Two joints share one UDP socket as separate processes. A 2 mrad release at 8 ms 
 | **RTOS, chips and buses** | FreeRTOS tasks, queues, binary semaphores, mutexes, watchdogs, POSIX simulation layer, STM32F103, Arduino Uno, I2C, SPI, UART, PWM, ADC, GPIO, PMOS high side drivers |
 | **Verilog and boards** | Verilog 2001, Icarus Verilog, Yosys, nextpnr, iCE40 UP5K, KiCad, PCB design |
 | **PLC and CAN** | CAN 2.0A, DBC message contracts, IEC 61131 structured text, command and heartbeat watchdogs |
-| **CAD and models** | FreeCAD, headless FreeCAD, OpenSCAD, CalculiX FEA, GD&T, tolerance stack up, STEP export, MATLAB, Xcos, fixed step plant models, switching inverter models, two node thermal model |
+| **CAD and models** | FreeCAD, headless FreeCAD, CadQuery, OpenSCAD, KiCad PCB design, CalculiX FEA, GD&T, tolerance stack up, STEP export, MATLAB, Xcos, fixed step plant models, switching inverter models, two node thermal model |
 | **Python and web** | Python, scikit-learn, FastAPI, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind, MDX, Supabase, Node.js, SQL, Vercel |
 | **Tools and CI** | Git, GitHub Actions, GitLab CI/CD, Ninja, Linux |
 
